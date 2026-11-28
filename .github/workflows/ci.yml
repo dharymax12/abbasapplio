@@ -23,6 +23,19 @@ jobs:
         shell: bash
         run: |
           if [[ -d .setup/payload ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          import zlib
+          expected = [0x7074bf4c, 0x73dfbc13, 0xb0afc06e, 0xea3fbd90, 0xde4983b8]
+          parts = sorted(Path('.setup/payload').glob('part-*.txt'))
+          if len(parts) != len(expected):
+              raise SystemExit(f'Expected {len(expected)} payload parts, found {len(parts)}')
+          for path, checksum in zip(parts, expected):
+              actual = zlib.adler32(path.read_bytes()) & 0xffffffff
+              print(f'{path.name}: {actual:08x}')
+              if actual != checksum:
+                  raise SystemExit(f'Checksum mismatch: {path.name}')
+          PY
             cat .setup/payload/part-*.txt > "$RUNNER_TEMP/abbasapplio.tar.xz.b64"
             base64 --decode "$RUNNER_TEMP/abbasapplio.tar.xz.b64" > "$RUNNER_TEMP/abbasapplio.tar.xz"
             mkdir -p "$RUNNER_TEMP/source"
