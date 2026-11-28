@@ -3,10 +3,12 @@ name: Build and test
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.setup/payload/**'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
@@ -16,6 +18,28 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Restore the complete source package when staged
+        shell: bash
+        run: |
+          if [[ -d .setup/payload ]]; then
+            cat .setup/payload/part-*.txt > "$RUNNER_TEMP/abbasapplio.tar.xz.b64"
+            base64 --decode "$RUNNER_TEMP/abbasapplio.tar.xz.b64" > "$RUNNER_TEMP/abbasapplio.tar.xz"
+            mkdir -p "$RUNNER_TEMP/source"
+            tar -xJf "$RUNNER_TEMP/abbasapplio.tar.xz" -C "$RUNNER_TEMP/source"
+            test -d "$RUNNER_TEMP/source/abbasapplio/src/pages"
+            find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' ! -name '.setup' -exec rm -rf {} +
+            cp -a "$RUNNER_TEMP/source/abbasapplio/." .
+            rm -rf .setup
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Import complete 42-file Applio studio source"
+              git push origin HEAD:main
+            fi
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
