@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
-import { Activity, AudioLines, BookOpen, Check, Clock3, ExternalLink, FileAudio, FolderKanban, Headphones, HelpCircle, Languages, Library, LockKeyhole, Menu, Plus, Settings, ShieldCheck, Sparkles, Trash2, Upload, WandSparkles, X } from 'lucide-react';
+import { Activity, AudioLines, Check, Clock3, ExternalLink, FileAudio, FolderKanban, Headphones, HelpCircle, Languages, Library, LockKeyhole, Menu, Plus, Settings, ShieldCheck, Sparkles, Trash2, Upload, WandSparkles, X } from 'lucide-react';
 import { getAll, getOne, makeId, remove, save } from './db';
 import { APPLIO_REPO_URL, NOTEBOOK_URL, openExternal, validateShareUrl } from './colab';
 
