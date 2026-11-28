@@ -1,0 +1,47 @@
+.session-panel .panel-heading{align-items:center}
+.session-state{font-size:9px;color:#9a9eb3;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.session-state i{width:7px;height:7px;border-radius:50%;background:#707489}
+.session-state i.saved{background:#deb176}
+.session-input-row{display:flex;gap:9px}
+.session-input-row input{flex:1;direction:ltr;text-align:left;font:11px Inter,sans-serif}
+.session-input-row .button{min-width:128px}
+.field-error{font-size:9px;color:#ff9da6;margin-top:8px}
+.inline-success{margin-top:9px;padding:8px 10px;border-color:rgba(100,205,164,.15);background:rgba(85,190,150,.07);color:#8fd9b9}
+.session-actions{display:flex;align-items:center;gap:18px;margin-top:12px}
+.notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice-card{display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(19,21,35,.75);color:#a9a1ed}
+.notice-card.warning{color:#e3b477;border-color:rgba(227,180,119,.13)}
+.notice-card>svg{flex:0 0 auto;margin-top:2px}
+.notice-card strong{font-size:10px;color:#e1deef}
+.notice-card p{font-size:9px;line-height:1.7;color:#898ea7;margin:4px 0}
+.notice-card a{font-size:9px;color:#a79aff}
+.settings-list{padding:4px 20px}
+.setting-row{display:flex;align-items:center;gap:13px;padding:17px 0;border-top:1px solid var(--line)}
+.setting-row:first-child{border-top:0}
+.setting-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:rgba(151,133,255,.1);color:#ad9fff;flex:0 0 auto}
+.setting-copy{display:flex;flex-direction:column;gap:4px;flex:1}
+.setting-copy strong{font-size:11px}
+.setting-copy small{font-size:9px;color:#878ca4;line-height:1.7}
+.segmented-control{display:flex;padding:3px;border:1px solid var(--line);border-radius:9px;gap:2px}
+.segmented-control button{border:0;background:transparent;color:#858aa2;border-radius:6px;padding:7px 10px;font-size:9px}
+.segmented-control button.selected{background:rgba(157,138,255,.16);color:#c3b7ff}
+.storage-chip{color:#76d3bc;background:rgba(95,200,167,.08);border-color:rgba(95,200,167,.14)}
+.verified-label{font-size:9px;color:#77d2b6}
+.body-copy{font-size:11px;color:#969bb2;line-height:1.9;margin:0}
+.help-banner{display:flex;gap:17px;align-items:flex-start;background:linear-gradient(110deg,rgba(112,96,204,.14),rgba(18,20,34,.9));border:1px solid rgba(150,132,255,.16);border-radius:15px;padding:20px}
+.help-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(153,135,255,.13);color:#b2a6ff;flex:0 0 auto}
+.help-banner h2{font-size:15px;margin:0 0 5px}
+.help-banner p{font-size:10px;color:#9297af;margin:0 0 6px}
+.faq-list{display:flex;flex-direction:column;gap:7px}
+.faq-item{border:1px solid var(--line);border-radius:11px;background:#121422;overflow:hidden}
+.faq-item>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 16px;background:transparent;border:0;color:#dedced;text-align:right}
+.faq-item strong{font-size:11px;font-weight:500}
+.faq-item svg{color:#9c91db;transition:.2s}
+.faq-item.expanded svg{transform:rotate(180deg)}
+.faq-item p{padding:0 16px 15px;margin:0;color:#969bb2;line-height:1.9;font-size:10px;max-width:900px}
+.loading-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;background:#090a12}
+.loading-screen strong{font:700 18px Inter,sans-serif}
+.loading-screen small{font-size:10px;color:#8589a0}
+.loading-screen .brand-mark{width:55px;height:55px}
+@media(max-width:1200px){.page-content{padding-inline:28px}.topbar{padding-inline:28px}.welcome-banner{min-height:310px}.hero-art{left:0;width:36%}.stat-card{padding:14px}.model-grid,.project-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.sidebar{width:230px;flex-basis:230px}.main-area{width:calc(100% - 230px);margin-right:230px}.welcome-content{width:65%}.hero-art{opacity:.75;left:-5%;width:35%}.conversion-layout{grid-template-columns:1fr}.panel-large{min-height:unset}.two-columns{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}}

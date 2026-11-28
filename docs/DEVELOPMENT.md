@@ -1,23 +1,34 @@
 # Development
 
 ## Requirements
-- Node.js 20+
+
+- Node.js 20+ (Node 22 recommended)
 - npm 10+
 
-## Local setup
+## Run locally
 
-    npm install
-    npm run dev
+```bash
+cd abbasapplio
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Vite prints the local URL. User files and preferences are saved in IndexedDB for the browser origin.
 
 ## Validation
 
-    npm run check
-    npm test
-    npm run build
-    npm run preview
+```bash
+npm run check
+npm test
+npm run build
+npm run preview
+```
 
-The build output is in dist/. The service worker caches static app assets only.
+## PWA
 
-## Android preparation
+The production build includes a service worker and web manifest. Installability requires HTTPS (or localhost). The service worker caches the application shell only; it does not make external Colab/Gradio sessions available offline.
 
-After a successful web build, a developer can run npm run cap:android and npm run cap:sync. Android packaging and native authentication are outside this initial release.
+## Future Android packaging
+
+The project includes `capacitor.config.ts` and Capacitor dependencies. After a successful web build, a developer can run `npm run cap:android` and then `npm run cap:sync`. Android packaging and OAuth/native authentication are not part of this initial release.

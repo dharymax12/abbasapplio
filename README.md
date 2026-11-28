@@ -1,55 +1,53 @@
 # abbasapplio — AI Voice Studio
 
-Arabic-first RTL PWA for organizing a voice-conversion workflow around the official Applio project and Google Colab notebook.
+واجهة ويب عربية RTL لتنظيم ملفات الصوت والنماذج ومشاريع التحويل والتدريب مع **Applio الرسمي** في جلسة Google Colab الخاصة بالمستخدم.
 
-## What this release does
+> **حدود الإصدار الأول:** هذا التطبيق ليس محرك RVC ولا يستبدل Applio. يتيح إدارة الملفات محلياً وإرشاد المستخدم إلى دفتر Colab ثم فتح رابط Gradio خارجياً. لا يوجد حالياً ربط API موثق لإرسال الملفات أو بدء المهام أو قراءة تقدمها من داخل الواجهة.
 
-- Responsive Arabic RTL studio with English toggle.
-- Dashboard and pages for conversion preparation, training-data preparation, model library, projects, activity history, Colab connection, settings and help.
-- Local IndexedDB storage for audio and model files, projects, settings and external handoff history.
-- Import/export of common Applio model files (.pth, .index and .zip).
-- Guided launch of the official Applio Colab notebook.
-- HTTPS Gradio share-link validation and external-browser handoff.
-- Installable PWA shell with offline access to cached static app assets.
-- Capacitor configuration for future Android packaging.
+## الميزات الحالية
 
-## Important integration boundary
+- لوحة رئيسية عربية وتصميم متجاوب مع تنقل جانبي للحاسوب وسفلي للهاتف.
+- صفحات تحويل الصوت، تجهيز بيانات التدريب، مكتبة النماذج، المشاريع، سجل النشاط، اتصال Colab، الإعدادات والمساعدة.
+- حفظ ملفات الصوت والنماذج والمشاريع والإعدادات في IndexedDB على الجهاز.
+- مشغل صوت HTML5 وفحص محلي تقريبي لمدة الصوت والذروة والقص.
+- استيراد ملفات النماذج `.pth` و`.index` و`.zip` وتصديرها.
+- حفظ رابط Gradio بعد التحقق من نطاق HTTPS، ثم فتحه في متصفح خارجي دون تضمين أو بروكسي.
+- PWA بذاكرة مؤقتة لواجهة التطبيق، وإعداد مبدئي للتوافق المستقبلي مع Capacitor.
+- اختبارات لوظيفة التحقق من روابط Gradio.
 
-This app does not implement an RVC engine and does not replace Applio. The official notebook starts the Applio Gradio interface, but this PWA has no verified stable API contract for direct file submission, starting conversion/training jobs or reading job progress. Users must upload the selected source audio and model again in the Applio interface and start processing there. A saved Gradio URL is explicitly unverified and may expire when the Colab runtime stops.
+## التشغيل
 
-Google sign-in and Google Drive authorization are separate from this app. Sign in and grant Drive access only through Google's own Colab interface. Never enter Google passwords or tokens into abbasapplio.
+```bash
+cd abbasapplio
+npm install
+npm run dev
+```
 
-## Run locally
+للتأكد من الأنواع والاختبارات والبناء:
 
-Requires Node.js 20+ and npm 10+.
+```bash
+npm run check
+npm test
+npm run build
+```
 
-    npm install
-    npm run dev
+## تكامل Colab
 
-Check and production build:
+1. افتح دفتر [Applio الرسمي على Colab](https://colab.research.google.com/github/iahispano/applio/blob/main/assets/Applio.ipynb).
+2. سجّل الدخول إلى Google داخل موقع Colab نفسه.
+3. شغّل `Mount Drive` و`Setup runtime environment` بالترتيب، واسمح لDrive عند الطلب.
+4. شغّل `Start server` مع طريقة `gradio` الافتراضية.
+5. انسخ رابط Gradio من خرج الخلية والصقه في صفحة «اتصال Colab» داخل التطبيق.
+6. افتح الواجهة الخارجية وارفع الملفات فيها يدوياً.
 
-    npm run check
-    npm test
-    npm run build
-    npm run preview
+الدليل المفصل في [`docs/COLAB_INTEGRATION.md`](docs/COLAB_INTEGRATION.md).
 
-## Colab workflow
+## الخصوصية
 
-1. Open the official notebook: https://colab.research.google.com/github/iahispano/applio/blob/main/assets/Applio.ipynb
-2. Sign in to Google in Colab.
-3. Run Mount Drive (if needed) and Setup runtime environment; approve Google's own authorization prompts.
-4. Run Start server using the notebook's default Gradio option.
-5. Copy the HTTPS Gradio share URL from the cell output and save it on the Colab page in this app.
-6. Open the saved URL and upload the needed audio/model files manually.
+لا يطلب التطبيق كلمة مرور Google ولا يخزن Cookies أو رموز OAuth. لا تُرسل الملفات إلى خادم abbasapplio؛ تظل في IndexedDB حتى يرفعها المستخدم بنفسه داخل Applio. رابط Gradio حساس ومؤقت؛ لا تشاركه مع الآخرين. احتفظ بنسخ احتياطية لأن مسح بيانات المتصفح قد يحذف الملفات المحفوظة.
 
-Colab resources, GPU allocation and runtime lifetime are controlled by Google and are not guaranteed. Share URLs are temporary; keep them private. Always follow current Colab policies, Applio terms and applicable law. Use only voice recordings and models you own or are explicitly authorized to use.
+## المستندات
 
-## Data and privacy
-
-Files are kept in IndexedDB in the current browser profile. Clearing browser site data can delete them. Export important model files and retain source backups. No Google credentials, browser cookies, Drive tokens or server-side file storage are used by this release.
-
-## Docs
-
-- docs/ARCHITECTURE.md
-- docs/COLAB_INTEGRATION.md
-- docs/DEVELOPMENT.md
+- [الهندسة المعمارية](docs/ARCHITECTURE.md)
+- [تكامل Colab](docs/COLAB_INTEGRATION.md)
+- [التطوير والتشغيل](docs/DEVELOPMENT.md)

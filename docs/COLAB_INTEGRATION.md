@@ -1,21 +1,30 @@
 # Applio / Google Colab integration
 
-Official notebook:
-https://colab.research.google.com/github/iahispano/applio/blob/main/assets/Applio.ipynb
+## Verified notebook workflow
 
-## Guided flow
+Primary entry point: <https://colab.research.google.com/github/iahispano/applio/blob/main/assets/Applio.ipynb>
 
-1. Open the notebook in Google Colab and sign in on Google's own website.
-2. Run the notebook's Mount Drive cell when Drive storage is required. Google authorization is requested inside Colab, not by this PWA.
-3. Run Setup runtime environment and wait for dependencies to finish.
-4. Run Start server using the default Gradio sharing method.
-5. Copy the HTTPS Gradio share URL from the notebook output and save it in the Colab page.
-6. Open the URL in an external browser and upload audio/model assets manually in the Applio UI.
+The current official notebook contains these important stages:
 
-## Why the UI opens externally
+1. `Mount Drive`: imports `google.colab.drive` and runs `drive.mount('/content/drive')`. Google authorization occurs inside Colab.
+2. `Setup runtime environment`: clones the Applio repository, creates a Python 3.12 virtual environment and installs the notebook requirements (including CUDA-enabled PyTorch dependencies).
+3. `Sync with Google Drive`: optional model/log synchronization after Drive has been mounted.
+4. `Start server`: the default sharing method is `gradio`; the notebook runs `app.py --listen --share --client`. Alternatives in the notebook are `localtunnel` and `ngrok` (ngrok requires its own token).
 
-The notebook exposes the Applio Gradio application. This release has no verified stable PWA API contract for uploading files, submitting jobs or monitoring processing status. It therefore does not proxy the session, embed the remote UI or automate Google sign-in. A stored URL is labelled unverified because the runtime may already have stopped.
+After the server cell prints the share URL, copy the HTTPS `gradio.live` / `gradio.app` URL into the Colab connection page. The PWA stores the URL locally and opens it externally. It does not embed it or proxy traffic.
 
-## Limits and safety
+## Why external handoff is used
 
-Colab GPU availability and session lifetime depend on Google's policies and current capacity. A Gradio share URL is temporary and should be treated as private. Restart the notebook and save a new URL after a disconnect. Do not attempt to bypass Colab quotas or authentication. Use voices only with appropriate rights/consent, and ensure the intended task complies with current Google policies, Applio terms and local law.
+The notebook starts the Applio Gradio UI as a remote web app; it does not expose a stable, documented API contract for this PWA to upload audio, select a model or monitor jobs. Embedding and private Colab session automation are deliberately not attempted. A share URL alone is not a trustworthy liveness check, and the UI may stop when the Colab runtime disconnects.
+
+## Important limitations
+
+- A Google account session in the browser does not mean this app has Colab or Drive authorization.
+- Colab resources, GPU allocation, idle limits and session availability are controlled by Google and may change.
+- Gradio share URLs are temporary and may be accessible to anyone who has the URL. Treat them as private session links.
+- On reconnection, rerun the notebook as needed and save the newly generated URL.
+- Do not use Colab to host an unrelated persistent web service, bypass quotas, or impersonate a person. Follow the current Google Colab terms and Applio terms.
+
+## Policy caution for voice conversion
+
+Google's current Colab FAQ lists creating deepfakes among activities disallowed on managed runtimes. Voice conversion can be interpreted differently depending on the content and intended use. This app does not authorize or bypass that restriction; verify the specific task is permitted by Google, Applio terms, and applicable law before starting a runtime. Use only voices with explicit rights/consent and never impersonate or mislead.
